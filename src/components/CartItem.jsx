@@ -3,7 +3,6 @@ import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import {
   removeItem,
   selectCartItems,
-  selectCartTotalCost,
   selectCartTotalQuantity,
   updateQuantity,
 } from "../features/cart/CartSlice.jsx";
@@ -17,8 +16,12 @@ const formatCurrency = (value) =>
 export default function CartItem({ onContinueShopping }) {
   const dispatch = useDispatch();
   const items = useSelector(selectCartItems);
-  const totalCost = useSelector(selectCartTotalCost);
   const totalQuantity = useSelector(selectCartTotalQuantity);
+
+  const calculateTotalAmount = () =>
+    items.reduce((total, item) => total + item.quantity * item.price, 0);
+
+  const totalCost = calculateTotalAmount();
 
   const handleIncrease = (item) => {
     dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1 }));
